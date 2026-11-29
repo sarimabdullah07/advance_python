@@ -18,5 +18,5 @@ date timestamp default current_timestamp
 show tables;
 describe marks_records;
 
-insert into marks_records(Roll_no,name,city,phy,chem,math,percent,remark) values(10,"Alice","Pune","90","85","80","85","A+");
+insert into marks_records(Roll_no,name,city,phy,chem,math,percent,remark) values(10,"Alice","Pune","90","85","80","85","A");
 select * from marks_records;
