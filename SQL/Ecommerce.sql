@@ -18,18 +18,17 @@ CREATE TABLE customers(
 -- SELECT * FROM customers
 
 /*
-CREATE TABLE orders(
-	order_id INT(10) PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE orders_ecom(
+	order_id INT PRIMARY KEY AUTO_INCREMENT,
     cust_id VARCHAR(50) NOT NULL,
     p_id INT(20) NOT NULL,
-    qty DECIMAL(10,2) NOT NULL CHECK (qty>=50),
+    qty DECIMAL(10,2) NOT NULL CHECK (qty<=50),
     order_time timestamp default current_timestamp
 );
-DESCRIBE orders;
 */
-DESCRIBE orders;
-INSERT INTO orders(cust_id,p_id,qty) VALUES(2,4,3);
-SELECT * FROM orders
+-- DESCRIBE orders_ecom;
+-- INSERT INTO orders_ecom(cust_id,p_id,qty) VALUES(2,4,3);
+-- SELECT * FROM orders_ecom
 /*
 CREATE TABLE products(
 	p_id INT(10) PRIMARY KEY AUTO_INCREMENT,
@@ -38,5 +37,7 @@ CREATE TABLE products(
     price DECIMAL(10,2) NOT NULL,
     stock_qty DECIMAL(10,2) NOT NULL
 );
-DESCRIBE products;
 */
+-- DESCRIBE products;
+-- INSERT INTO products(p_name,category,price,stock_qty) VALUES("NVIDIA 4060","Electronics",38900,5);
+-- SELECT * FROM products
