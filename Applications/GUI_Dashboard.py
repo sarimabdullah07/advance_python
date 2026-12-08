@@ -1,4 +1,8 @@
 from tkinter import *
+import Supplier_Entry
+import Product_Entry
+import Customer_Entry
+
 r = Tk()
 r.title("Celestial Perfumes")
 r.geometry("880x600")
@@ -8,12 +12,15 @@ r.configure(bg=bgc)
 #Functions
 def supplier_entry():
     print("Opening Supplier Entry...")
+    Supplier_Entry.open_supplier_entry(r)
 
 def products_entry():
     print("Opening Products Entry...")
+    Product_Entry.open_product_entry(r)
 
 def customer_entry():
     print("Opening Customer Entry...")
+    Customer_Entry.open_customer_entry(r)
 
 def purchase_entry():
     print("Opening Purchase Entry...")
