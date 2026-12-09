@@ -11,40 +11,37 @@ r.configure(bg=bgc)
 
 #Functions
 def supplier_entry():
-    print("Opening Supplier Entry...")
-    Supplier_Entry.open_supplier_entry(r)
+    Supplier_Entry.open_supplier_entry()
 
 def products_entry():
-    print("Opening Products Entry...")
-    Product_Entry.open_product_entry(r)
+    Product_Entry.open_product_entry()
 
 def customer_entry():
-    print("Opening Customer Entry...")
-    Customer_Entry.open_customer_entry(r)
+    Customer_Entry.open_customer_entry()
 
 def purchase_entry():
-    print("Opening Purchase Entry...")
+    print("")
 
 def sales_entry():
-    print("Opening Sales Entry...")
+    print("")
 
 def stock_summary():
-    print("Opening Stock Summary...")
+    print("")
 
 def purchase_orders():
-    print("Opening Purchase Orders...")
+    print("")
 
 def sales_orders():
-    print("Opening Sales Orders...")
+    print("")
 
 def supplier_list():
-    print("Opening List of Suppliers...")
+    print("")
 
 def products_list():
-    print("Opening List of Products...")
+    print("")
 
 def customer_list():
-    print("Opening List of Customers...")
+    print("")
 
 def exit_app():
     print("Exiting application...")
@@ -105,20 +102,7 @@ make_btn("List of Products", products_list).grid(row=7, column=2, padx=gap, pady
 make_btn("List of Customers", customer_list).grid(row=8, column=2, padx=gap, pady=gap)
 
 #Exit Button
-Button(
-    r,
-    text="Exit",
-    font=btn_font,
-    bg=btn_bg,
-    fg=btn_fg,
-    activebackground=btn_active_bg,
-    activeforeground=btn_active_fg,
-    width=16,
-    height=2,
-    bd=2,
-    relief="raised",
-    cursor="hand2",
-    command=exit_app,
-).grid(row=9, column=2, padx=gap, pady=gap, sticky="e")
+Button(r,text="Exit",font=btn_font,bg=btn_bg,fg=btn_fg,activebackground=btn_active_bg,activeforeground=btn_active_fg,width=16,height=2,bd=2,relief="raised",cursor="hand2",command=exit_app,
+       ).grid(row=9, column=2, padx=gap, pady=gap, sticky="e")
 
 r.mainloop()

@@ -1,7 +1,7 @@
 from tkinter import *
 
-def open_product_entry(master):
-    r = Toplevel(master)
+def open_product_entry():
+    r = Tk()
     r.title("Product Entry")
     r.configure(bg="#CAEDF5")
    

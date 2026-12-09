@@ -1,0 +1,34 @@
+Developing Ecommers Application
+
+08 Dec 2026
+1. Develop GUI_Dashboard.py
+    - Making GUI
+    - Add Title, Headings
+    - Add Buttons of different subscreen
+    - Add colours
+2. Develop Product_Entry.py subscreen
+    - Add lables
+    - intake product name, price
+3. Develop Supplier_Entry.py subscreen
+    - Add lables
+    - intake Supplier name
+    - intake Supplier Mobile number
+    - intake Supplier email and Transport name
+4. Develop Customer_Entry.py subscreen
+    - Add lables
+    - intake Customer name
+    - intake Customer Mobile number and city
+    - create Buttons to bill
+
+09 December 2026
+1. Make a Road Map.png 
+    - to visualize the whole map and perfom task according to it.
+2. Connecting 
+    - Supplier_Entry.py
+    - Customer_Entry.py
+    - Product_Entry.py
+    with the GUI_Dashboard.py
+3. Write a Developers_log.txt file
+    - to Write the daily task and actions
+    - datewise in detailed
+4. Uploads on github
