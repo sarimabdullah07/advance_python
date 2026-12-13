@@ -32,3 +32,19 @@ Developing Ecommers Application
     - to Write the daily task and actions
     - datewise in detailed
 4. Uploads on github
+
+10 December 2026
+1. Develop a Purchase_Order.py
+    - Take inputs of..
+        Supplier ID
+        product ID
+        Quantity
+2. Develop a Stocks.py file
+    - Take inputs of 
+        Supplier ID
+        product ID
+        Quantity 
+        Available Stocks
+3. Make a Stocks file
+    - In this all the Available products will shown in it
+4. 

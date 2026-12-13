@@ -2,6 +2,9 @@ from tkinter import *
 import Supplier_Entry
 import Product_Entry
 import Customer_Entry
+import Purchase_Entry
+import Sales_Entry
+import Stocks
 
 r = Tk()
 r.title("Celestial Perfumes")
@@ -20,13 +23,13 @@ def customer_entry():
     Customer_Entry.open_customer_entry()
 
 def purchase_entry():
-    print("")
+    Purchase_Entry.open_purchase_entry()
 
 def sales_entry():
-    print("")
+    Sales_Entry.open_sales_entry()
 
 def stock_summary():
-    print("")
+    Stocks.open_stock()
 
 def purchase_orders():
     print("")
@@ -94,11 +97,11 @@ make_btn("Purchase Entry", purchase_entry).grid(row=3, column=1, padx=gap, pady=
 make_btn("Sales Entry", sales_entry).grid(row=4, column=1, padx=gap, pady=gap)
 
 #Column 3:
-make_btn("Stock Summary", stock_summary).grid(row=3, column=2, padx=gap, pady=gap)
-make_btn("Purchase Orders", purchase_orders).grid(row=4, column=2, padx=gap, pady=gap)
+make_btn("Stock Summary", stock_summary).grid(row=6, column=2, padx=gap, pady=gap)
+make_btn("Purchase Orders", purchase_orders).grid(row=7, column=2, padx=gap, pady=gap)
 make_btn("Sales Orders", sales_orders).grid(row=5, column=2, padx=gap, pady=gap)
-make_btn("List of Suppliers", supplier_list).grid(row=6, column=2, padx=gap, pady=gap)
-make_btn("List of Products", products_list).grid(row=7, column=2, padx=gap, pady=gap)
+make_btn("List of Suppliers", supplier_list).grid(row=3, column=2, padx=gap, pady=gap)
+make_btn("List of Products", products_list).grid(row=4, column=2, padx=gap, pady=gap)
 make_btn("List of Customers", customer_list).grid(row=8, column=2, padx=gap, pady=gap)
 
 #Exit Button
