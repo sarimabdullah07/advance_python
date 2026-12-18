@@ -9,7 +9,7 @@ import Stocks
 r = Tk()
 r.title("Celestial Perfumes")
 r.geometry("880x600")
-bgc= "#FDE8D7"
+bgc= "#FAF7F5"
 r.configure(bg=bgc)
 
 #Functions
@@ -51,23 +51,23 @@ def exit_app():
     r.destroy()
 
 # Header 
-l0 = Label(r, text="Welcome to", font=("Times New Roman", 18, "bold"), bg=bgc, fg="#3B1E12")
+l0 = Label(r, text="Welcome to", font=("Times New Roman", 18, "bold"), bg=bgc, fg="#03374A")
 l0.grid(row=0, column=0, columnspan=3, pady=(14, 0))
 
-l1 = Label(r, text="Celestial Perfumes", font=("Old English Text MT", 38, "bold"), bg=bgc, fg="#2A1208")
+l1 = Label(r, text="Celestial Perfumes", font=("Old English Text MT", 38, "bold"), bg=bgc, fg="#03374A")
 l1.grid(row=1, column=0, columnspan=3, pady=(0, 12))
 
 gap = 10
 col_font = ("Times New Roman", 16, "bold")
-Label(r, text="Core Records", font=col_font, bg=bgc, fg="#3B1E12").grid(row=2, column=0, padx=gap, pady=(35, gap))
-Label(r, text="Daily Transactions", font=col_font, bg=bgc, fg="#3B1E12").grid(row=2, column=1, padx=gap, pady=(35, gap))
-Label(r, text="Reports & Lists", font=col_font, bg=bgc, fg="#3B1E12").grid(row=2, column=2, padx=gap, pady=(35, gap))
+Label(r, text="Core Records", font=col_font, bg=bgc, fg="#03374A").grid(row=2, column=0, padx=gap, pady=(35, gap))
+Label(r, text="Daily Transactions", font=col_font, bg=bgc, fg="#03374A").grid(row=2, column=1, padx=gap, pady=(35, gap))
+Label(r, text="Reports & Lists", font=col_font, bg=bgc, fg="#03374A").grid(row=2, column=2, padx=gap, pady=(35, gap))
 
 btn_font = ("Times New Roman", 14, "bold")
-btn_bg = "#3B1E12"
-btn_fg = "#FFF3E6"      
-btn_active_bg = "#592D1A"
-btn_active_fg = "#FFD8B1"
+btn_bg = "#F0F0FF"
+btn_fg = "#03374A"      
+btn_active_bg = "#F0F0FF"
+btn_active_fg = "#FFFFFF"
 
 btn_style = {
     "font": btn_font,

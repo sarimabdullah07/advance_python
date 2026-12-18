@@ -47,4 +47,21 @@ Developing Ecommers Application
         Available Stocks
 3. Make a Stocks file
     - In this all the Available products will shown in it
-4. 
+
+11,12,15 December 2026
+    holiday
+
+13 December 2026
+1. Making Backeds
+2. Creating Tables
+    CP_Customer_data.py
+    CP_Products_data.py
+    CP_Purchase_data.py
+    CP_Sales_data.py
+    CP_Supplier_data.py
+3. Connecting primary keys with foreign keys
+
+14 December 2026
+1. Creating db_Script.py a main backend file
+2. Including all the tables into the db_Script
+3. Make sure that they works or showing tables simultaneously
