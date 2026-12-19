@@ -3,13 +3,11 @@ import mysql.connector
 conn = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="Sarim@7002",
+    password="bismillah",
     database="Celestial_Perfumes"
 )
 cursor = conn.cursor()
-
-## Creating table
-
+#_________________________________________________________________________________________________________#
 CP_Supplier_data = '''
     CREATE TABLE IF NOT EXISTS CP_Supplier_data
     (
@@ -46,7 +44,6 @@ CP_Customer_data = '''
     ) AUTO_INCREMENT=20000;
 '''
 cursor.execute(CP_Customer_data)
-
 CP_Purchase_data = '''
     CREATE TABLE IF NOT EXISTS CP_Purchase_data
     (
@@ -74,88 +71,63 @@ CP_Sales_data = '''
     ) AUTO_INCREMENT=40000;
 '''
 cursor.execute(CP_Sales_data )
+#_________________________________________________________________________________________________________#
 
 
-
-
-
-# ## Inserting data into CP_Supplier_data 
+#___________CP_Supplier_data___________#
 # qsup = '''
 # INSERT INTO CP_Supplier_data (sup_name, sup_mobile, sup_Email, sup_transport_name, sup_GSTIN)
 # VALUES (%s, %s, %s, %s, %s)
 # '''
-# vsup = ("Goerge","9028254518","xyzgeorge@gmail.com","OudTC_transport","GRGEY7518H2ZC")
+# vsup = ("Mary","9988721140","mary712@gmail.com","Latafa_transport","JHFSA5845H2ZC")
 # cursor.execute(qsup, vsup)
 # conn.commit()
 
-# ## Inserting data into CP_Products_data
+#___________CP_Products_data___________#
 # qp = '''
 # INSERT INTO CP_Products_data (p_name, p_category, p_price, p_description)
 # VALUES (%s, %s, %s, %s)
 # '''
-# vp = ("Jannatul_Firdaus","Dark",1249.7,"Green_colour & Arabian scent")
+# vp = ("Hajr-e-Aswad","Dark",874.45,"Black_colour & Arabian scent")
 # cursor.execute(qp, vp)
 # conn.commit()
 
-# ## Inserting data into CP_Customer_data
+#___________CP_Customer_data___________#
 # qc = '''
 # INSERT INTO CP_Customer_data (c_name, c_gender, c_city, c_contact_num)
 # VALUES (%s, %s, %s, %s)
 # '''
-# vc = ("Majid","Male","Delhi","8874875500")
+# vc = ("Abdurraheem","Male","Malegaon","8754721634")
 # cursor.execute(qc, vc)
 # conn.commit()
 
-# ## Inserting data into CP_Purchase_data
+#___________CP_Purchase_data___________#
 # qpur = '''
 # INSERT INTO CP_Purchase_data (sup_id,p_id,pur_QTY)
 # VALUES (%s, %s, %s)
 # '''
-# vpur = (5000,10000,2.00)
+# vpur = (5002,10003,78.409)
 # cursor.execute(qpur, vpur)
 # conn.commit()
 
-# ## Inserting data into CP_Sales_data
+#___________CP_Sales_data___________#
 # qs = '''
 # INSERT INTO CP_Sales_data (p_id,c_id,sales_QTY)
 # VALUES (%s, %s, %s)
 # '''
-# vs = (10010,20003,1800.7)
+# vs = (10002,20002,4.00)
 # cursor.execute(qs, vs)
 # conn.commit()
 
-
-
-## DELETION
-# l=[30005,30006,30003,30002]
-# for i in l:
-#     a='''DELETE FROM CP_Purchase_data
-#         WHERE pur_id= %s'''
-#     cursor.execute(a,(i,))
-# conn.commit()
-
-
-
-##--- SHOWING TABLE ---##
-table_list=["CP_Products_data","CP_Supplier_data","CP_Customer_data"]
-for i in table_list:
-    print("\n\n")
-    sq =f'''SELECT * FROM {i}'''
+#_________________________________________________________________________________________________________#
+List=["CP_Customer_data","CP_Supplier_data","CP_Products_data","CP_Purchase_data","CP_Sales_data"]
+for i in List:
+    print("\n")
+    sq = f'''
+    SELECT * FROM {i}
+    '''
     cursor.execute(sq)
     for x in cursor.fetchall():
         print(x)
 
-##--- SHOWING TABLE with TIME ---##
-table_list1=["CP_Purchase_data","CP_Sales_data"]
-for i in table_list1:
-    print("\n\n")
-    sq1 = f'''
-    SELECT * FROM {i}
-    '''
-    cursor.execute(sq1)
-    for x in cursor.fetchall():
-        print(x[0], x[1], x[2], x[3], x[4].strftime("%Y-%m-%d %H:%M:%S"))
-
-
-cursor.close()
 conn.close()
