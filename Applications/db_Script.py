@@ -6,6 +6,8 @@ conn = mysql.connector.connect(
     password="bismillah",
     database="Celestial_Perfumes"
 )
+# print(conn)
+# '''
 cursor = conn.cursor()
 #_________________________________________________________________________________________________________#
 CP_Supplier_data = '''
@@ -71,10 +73,10 @@ CP_Sales_data = '''
     ) AUTO_INCREMENT=40000;
 '''
 cursor.execute(CP_Sales_data )
-#_________________________________________________________________________________________________________#
+# #_________________________________________________________________________________________________________#
 
 
-#___________CP_Supplier_data___________#
+# #___________CP_Supplier_data___________#
 # qsup = '''
 # INSERT INTO CP_Supplier_data (sup_name, sup_mobile, sup_Email, sup_transport_name, sup_GSTIN)
 # VALUES (%s, %s, %s, %s, %s)
@@ -120,14 +122,14 @@ cursor.execute(CP_Sales_data )
 # conn.commit()
 
 #_________________________________________________________________________________________________________#
-List=["CP_Customer_data","CP_Supplier_data","CP_Products_data","CP_Purchase_data","CP_Sales_data"]
-for i in List:
-    print("\n")
-    sq = f'''
-    SELECT * FROM {i}
-    '''
-    cursor.execute(sq)
-    for x in cursor.fetchall():
-        print(x)
+# List=["CP_Customer_data","CP_Supplier_data","CP_Products_data","CP_Purchase_data","CP_Sales_data"]
+# for i in List:
+#     print("\n")
+#     sq = f'''
+#     SELECT * FROM {i}
+#     '''
+#     cursor.execute(sq)
+#     for x in cursor.fetchall():
+#         print(x)
 
-conn.close()
+# conn.close()
