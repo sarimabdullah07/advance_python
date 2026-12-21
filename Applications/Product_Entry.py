@@ -14,7 +14,6 @@ def open_product_entry():
 
         if len(pname)==0 or len(pcat)==0 or len(pprice)==0:
             messagebox.showwarning("Warning!","All feilds should be filled...")
-
         else:
             cursor1=conn.cursor()
             insert_product = '''
@@ -29,17 +28,17 @@ def open_product_entry():
             for i in cursor1.fetchall():
                 print(i)
 
-            pn.delete(0,END)
-            pc.delete(0,END)
-            pp.delete(0,END)
-            pd.delete(0,END)
+            pn.set("")
+            pc.set("")
+            pp.set("")
+            pd.set("")
 
     pn=StringVar()
     pc=StringVar()
     pp=StringVar()
     pd=StringVar()
 
-    Label(r, text="Product Entry", font=("Times New Roman", 25, "bold"), fg="#0D3C46").grid(columnspan=2, padx=20, pady=5)
+    Label(r, text="Product(Perfumes) Entry", font=("Times New Roman", 25, "bold"), fg="#0D3C46").grid(columnspan=2, padx=20, pady=5)
     
     Label(r, text="Enter Product Name: ", font=("Times New Roman", 15, "bold"), fg="#0D3C46").grid(row=1, column=0, padx=(0,20), pady=10, sticky=W)
     Entry(r, font=("Times New Roman", 15),textvariable=pn, fg="#0D3C46").grid(row=1, column=1, padx=(10,10), pady=10)
