@@ -28,4 +28,4 @@ def show():
     pass
 
 Button(root, text="Populate Data", command=show).grid(row=2,columnspan=3)
-root.mainloop()
+root.mainloop
