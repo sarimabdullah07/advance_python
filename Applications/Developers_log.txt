@@ -65,3 +65,18 @@ Developing Ecommers Application
 1. Creating db_Script.py a main backend file
 2. Including all the tables into the db_Script
 3. Make sure that they works or showing tables simultaneously
+
+15,16 December 2026
+1. Connecting and Insert Product_Entry file with SQL and Entry into the tables
+2. Connecting and Insert Supplier_Entry file with SQL and Entry into the tables
+3. Connecting and Insert Customer_Entry file with SQL and Entry into the tables
+
+17, 18, 19 Dec 2026
+1. Make a treeView(Tables) in GUI of Supplier_List
+2. Make a treeView(Tables) in GUI of Products_List
+3. Make a treeView(Tables) in GUI of Customer_List
+
+21,22 December 2026
+1. ENTER data into Supplier_List treeView from GUI (db_Script)
+2. ENTER data into Products_List treeView from GUI (db_Script)
+3. ENTER data into Customer_List treeView from GUI (db_Script)
