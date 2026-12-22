@@ -53,3 +53,5 @@ def open_product_entry():
     Entry(r, font=("Times New Roman", 15),textvariable=pd, fg="#0D3C46").grid(row=4, column=1, padx=(10,10), pady=10)
 
     Button(r, text="Submit", command=submit, font=("Times New Roman", 15, "bold"), fg="#0D3C46").grid(row=5, columnspan=2, padx=20, pady=20)
+
+    r.mainloop()
