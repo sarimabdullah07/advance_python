@@ -1,18 +1,14 @@
 from tkinter import *
-import Supplier_Entry
-import Product_Entry
-import Customer_Entry
-import Purchase_Entry
-import Sales_Entry
+import Supplier_Entry, Product_Entry, Customer_Entry
+import Purchase_Entry, Sales_Entry
+import Supplier_List, Product_list, Customer_List
 import Stocks
 
 r = Tk()
 r.title("Celestial Perfumes")
-r.geometry("880x600")
-bgc= "#FAF7F5"
+bgc = "#FAF7F5"
 r.configure(bg=bgc)
 
-#Functions
 def supplier_entry():
     Supplier_Entry.open_supplier_entry()
 
@@ -32,30 +28,27 @@ def stock_summary():
     Stocks.open_stock()
 
 def purchase_orders():
-    print("")
+    print("purchase order")
 
 def sales_orders():
-    print("")
+    print("sales orders")
 
 def supplier_list():
-    print("")
+    Supplier_List.Open_Spplier_list()
 
 def products_list():
-    print("")
+    Product_list.Open_Product_List()
 
 def customer_list():
-    print("")
+    Customer_List.Open_Customer_List()
 
 def exit_app():
     print("Exiting application...")
     r.destroy()
 
-# Header 
-l0 = Label(r, text="Welcome to", font=("Times New Roman", 18, "bold"), bg=bgc, fg="#03374A")
-l0.grid(row=0, column=0, columnspan=3, pady=(14, 0))
-
-l1 = Label(r, text="Celestial Perfumes", font=("Old English Text MT", 38, "bold"), bg=bgc, fg="#03374A")
-l1.grid(row=1, column=0, columnspan=3, pady=(0, 12))
+# Header
+Label(r, text="Welcome to", font=("Times New Roman", 18, "bold"), bg=bgc, fg="#03374A").grid(row=0, column=0, columnspan=3, pady=(14, 0))
+Label(r, text="Celestial Perfumes", font=("Old English Text MT", 38, "bold"), bg=bgc, fg="#03374A").grid(row=1, column=0, columnspan=3, pady=(0, 12))
 
 gap = 10
 col_font = ("Times New Roman", 16, "bold")
@@ -65,47 +58,26 @@ Label(r, text="Reports & Lists", font=col_font, bg=bgc, fg="#03374A").grid(row=2
 
 btn_font = ("Times New Roman", 14, "bold")
 btn_bg = "#F0F0FF"
-btn_fg = "#03374A"      
-btn_active_bg = "#F0F0FF"
-btn_active_fg = "#FFFFFF"
+btn_fg = "#03374A"
 
-btn_style = {
-    "font": btn_font,
-    "bg": btn_bg,
-    "fg": btn_fg,
-    "activebackground": btn_active_bg,
-    "activeforeground": btn_active_fg,
-    "width": 24,
-    "height": 2,
-    "bd": 2,
-    "relief": "raised",
-    "cursor": "hand2",
-}
+# Column 1
+Button(r, text="Supplier Entry", command=supplier_entry, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=3, column=0, padx=gap, pady=gap)
+Button(r, text="Products Entry", command=products_entry, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=4, column=0, padx=gap, pady=gap)
+Button(r, text="Customer Entry", command=customer_entry, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=5, column=0, padx=gap, pady=gap)
 
+# Column 2
+Button(r, text="Purchase Entry", command=purchase_entry, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=3, column=1, padx=gap, pady=gap)
+Button(r, text="Sales Entry", command=sales_entry, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=4, column=1, padx=gap, pady=gap)
 
-def make_btn(text, cmd):
-    return Button(r, text=text, command=cmd, **btn_style)
+# Column 3
+Button(r, text="List of Suppliers", command=supplier_list, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=3, column=2, padx=gap, pady=gap)
+Button(r, text="List of Products", command=products_list, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=4, column=2, padx=gap, pady=gap)
+Button(r, text="Sales Orders", command=sales_orders, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=7, column=2, padx=gap, pady=gap)
+Button(r, text="Stock Summary", command=stock_summary, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=6, column=2, padx=gap, pady=gap)
+# Button(r, text="Purchase Orders", command=purchase_orders, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=7, column=2, padx=gap, pady=gap)
+Button(r, text="List of Customers", command=customer_list, font=btn_font, bg=btn_bg, fg=btn_fg, width=24, height=2).grid(row=5, column=2, padx=gap, pady=gap)
 
-
-#Column 1:
-make_btn("Supplier Entry", supplier_entry).grid(row=3, column=0, padx=gap, pady=gap)
-make_btn("Products Entry", products_entry).grid(row=4, column=0, padx=gap, pady=gap)
-make_btn("Customer Entry", customer_entry).grid(row=5, column=0, padx=gap, pady=gap)
-
-#Column 2:-
-make_btn("Purchase Entry", purchase_entry).grid(row=3, column=1, padx=gap, pady=gap)
-make_btn("Sales Entry", sales_entry).grid(row=4, column=1, padx=gap, pady=gap)
-
-#Column 3:
-make_btn("Stock Summary", stock_summary).grid(row=6, column=2, padx=gap, pady=gap)
-make_btn("Purchase Orders", purchase_orders).grid(row=7, column=2, padx=gap, pady=gap)
-make_btn("Sales Orders", sales_orders).grid(row=5, column=2, padx=gap, pady=gap)
-make_btn("List of Suppliers", supplier_list).grid(row=3, column=2, padx=gap, pady=gap)
-make_btn("List of Products", products_list).grid(row=4, column=2, padx=gap, pady=gap)
-make_btn("List of Customers", customer_list).grid(row=8, column=2, padx=gap, pady=gap)
-
-#Exit Button
-Button(r,text="Exit",font=btn_font,bg=btn_bg,fg=btn_fg,activebackground=btn_active_bg,activeforeground=btn_active_fg,width=16,height=2,bd=2,relief="raised",cursor="hand2",command=exit_app,
-       ).grid(row=9, column=2, padx=gap, pady=gap, sticky="e")
+# Exit
+Button(r, text="Exit", command=exit_app, font=btn_font, bg="#A70000", fg="#FFFFFF", width=16, height=2).grid(row=8, column=1, padx=gap, pady=gap)
 
 r.mainloop()
