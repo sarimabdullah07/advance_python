@@ -3,8 +3,10 @@ from tkinter import messagebox
 from db_Script import conn
 
 def open_purchase_entry():
-    r = Tk()
-    r.title("Purchase Entry")
+    root = Tk()
+    root.title("Purchase Entry")
+    root.geometry("890x700+230+18")
+    root.overrideredirect(True)
 
     def purchase():
         supid=sid.get().strip()
@@ -35,6 +37,9 @@ def open_purchase_entry():
     sid=StringVar()
     pid=StringVar()
     pqty=StringVar()
+
+    r=Frame(root)
+    r.place(relx=0.5,rely=0.5,anchor=CENTER)
    
     Label(r, text="Purchase Entry", font=("Times New Roman", 25, "bold"), fg="#0D3C46").grid(columnspan=2, padx=20, pady=5)
     
@@ -47,6 +52,7 @@ def open_purchase_entry():
     Label(r, text="Enter Product Quantity: ", font=("Times New Roman", 15, "bold"), fg="#0D3C46").grid(row=3, column=0, padx=(0,20), pady=10, sticky=W)
     Entry(r, font=("Times New Roman", 15),textvariable=pqty, fg="#0D3C46").grid(row=3, column=1, padx=(10,10), pady=10)
     
-    Button(r, text="purchase", command=purchase, font=("Times New Roman", 15, "bold"), fg="#0D3C46").grid(row=4, columnspan=2, padx=20, pady=20)
+    Button(r, text="purchase", command=purchase, font=("Times New Roman", 15, "bold"), fg="#0D3C46",padx=50).grid(row=4, column=1, padx=20, pady=20)
+    Button(r, text="Back", command=root.destroy, font=("Times New Roman", 15, "bold"), fg="#0D3C46",padx=50).grid(row=4, column=0, padx=20, pady=20)
 
     r.mainloop()
