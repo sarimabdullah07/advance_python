@@ -1,0 +1,87 @@
+Developing Ecommers Application
+
+08 Dec 2026
+1. Develop GUI_Dashboard.py
+    - Making GUI
+    - Add Title, Headings
+    - Add Buttons of different subscreen
+    - Add colours
+2. Develop Product_Entry.py subscreen
+    - Add lables
+    - intake product name, price
+3. Develop Supplier_Entry.py subscreen
+    - Add lables
+    - intake Supplier name
+    - intake Supplier Mobile number
+    - intake Supplier email and Transport name
+4. Develop Customer_Entry.py subscreen
+    - Add lables
+    - intake Customer name
+    - intake Customer Mobile number and city
+    - create Buttons to bill
+
+09 December 2026
+1. Make a Road Map.png 
+    - to visualize the whole map and perfom task according to it.
+2. Connecting 
+    - Supplier_Entry.py
+    - Customer_Entry.py
+    - Product_Entry.py
+    with the GUI_Dashboard.py
+3. Write a Developers_log.txt file
+    - to Write the daily task and actions
+    - datewise in detailed
+4. Uploads on github
+
+10 December 2026
+1. Develop a Purchase_Order.py
+    - Take inputs of..
+        Supplier ID
+        product ID
+        Quantity
+2. Develop a Stocks.py file
+    - Take inputs of 
+        Supplier ID
+        product ID
+        Quantity 
+        Available Stocks
+3. Make a Stocks file
+    - In this all the Available products will shown in it
+
+11,12,15 December 2026
+    holiday
+
+13 December 2026
+1. Making Backeds
+2. Creating Tables
+    CP_Customer_data.py
+    CP_Products_data.py
+    CP_Purchase_data.py
+    CP_Sales_data.py
+    CP_Supplier_data.py
+3. Connecting primary keys with foreign keys
+
+14 December 2026
+1. Creating db_Script.py a main backend file
+2. Including all the tables into the db_Script
+3. Make sure that they works or showing tables simultaneously
+
+15,16 December 2026
+1. Connecting and Insert Product_Entry file with SQL and Entry into the tables
+2. Connecting and Insert Supplier_Entry file with SQL and Entry into the tables
+3. Connecting and Insert Customer_Entry file with SQL and Entry into the tables
+
+17, 18, 19 Dec 2026
+1. Make a treeView(Tables) in GUI of Supplier_List
+2. Make a treeView(Tables) in GUI of Products_List
+3. Make a treeView(Tables) in GUI of Customer_List
+
+21,22 December 2026
+1. ENTER data into Supplier_List treeView from GUI (db_Script)
+2. ENTER data into Products_List treeView from GUI (db_Script)
+3. ENTER data into Customer  
+
+23 December 2026
+1. Fix all the entries
+2. Fix all the lists
+3. Created "Back" button and destroy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              _List treeView from GUI (db_Script)
