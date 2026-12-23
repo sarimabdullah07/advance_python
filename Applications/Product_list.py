@@ -3,12 +3,18 @@ from tkinter import ttk
 from db_Script import conn
 
 def Open_Product_List():
-    root = Tk()
-    root.title("Treeview")
+    r = Tk()
+    r.title("Treeview")
+    r.geometry("890x700+230+18")
+    r.overrideredirect(True)
 
-    style = ttk.Style(root)
-    style.configure("Treeview", font=("Times New Roman", 15), foreground="#0D3C46", rowheight=34)
-    style.configure("Treeview.Heading", font=("Times New Roman", 15, "bold"), foreground="#0D3C46")
+    style = ttk.Style(r)
+    style.theme_use("clam") 
+    style.configure("Treeview", font=("Times New Roman", 15),rowheight=34)
+    style.configure("Treeview.Heading", font=("Times New Roman", 15, "bold"), background="#680724", foreground="white")
+
+    root = Frame(r)
+    root.place(relx=0.5,rely=0.5,anchor=CENTER)
 
     Label(root, text="Product List", font=("Times New Roman", 25, "bold"), fg="#0D3C46").grid(columnspan=2, padx=20, pady=5)   
     tree = ttk.Treeview(root, columns=("p_id", "p_name", "p_category", "p_price", "p_description"), show="headings")
@@ -35,5 +41,5 @@ def Open_Product_List():
     for i in data:
         tree.insert("", END, values=i)
 
-    Button(root, text="Exit", command=root.destroy, padx=70).grid(row=2,columnspan=3)
+    Button(root, text="Exit", command=r.destroy, padx=70, font=("Times New Roman", 15, "bold")).grid(row=2,columnspan=3)
     root.mainloop()
