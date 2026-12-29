@@ -106,18 +106,34 @@ INSERT INTO Employees_SI (employee_name_SI, designation_SI, manager_id_SI) VALUE
 -- 10. DISPLAY ALL TABLE RECORDS
 -- SELECT * FROM Students_SI;
 -- SELECT * FROM Courses_SI;
-SELECT * FROM Enrollments_SI;
+-- SELECT * FROM Enrollments_SI;
 -- SELECT * FROM Employees_SI;
 
--- SELECT COUNT(*) AS Total_Students FROM Students_SI;
+SELECT COUNT(*) AS Total_Students FROM Students_SI;
+SELECT MAX(age_SI) AS Oldest_Student, MIN(age_SI) AS Youngest_Students, ROUND(AVG(age_SI),2) AS Avg_Age FROM Students_SI
 -- SELECT COUNT(*) AS Total_Courses FROM Courses_SI; 
 -- SELECT COUNT(*) AS Total_Enrollments FROM Enrollments_SI; 
 -- SELECT COUNT(*) AS Total_Employees FROM Employees_SI;
 
+/*
 -- 12. INNER JOIN: STUDENTS WITH ENROLLMENT DETAILS SELECT
-select s.student_id_SI, s.student_name_SI, e.course_id_SI
-FROM Students_SI s INNER JOIN Enrollments_SI e
+SELECT s.student_id_SI, s.student_name_SI, e.course_id_SI
+FROM Students_SI s
+INNER JOIN Enrollments_SI e
 ON s.student_id_SI=e.student_id_SI;
+
+-- 13. INNER JOIN: STUDENTS WITH COURSE NAMES
+select s.student_id_SI, c.course_name_SI, e.enrollment_date_SI
+FROM Students_SI s
+INNER JOIN Enrollments_SI e
+ON s.student_id_SI=e.student_id_SI
+INNER JOIN Courses_SI c
+ON e.course_id_SI=c.course_id_SI;
+*/
+
+
+
+
 
 
 
