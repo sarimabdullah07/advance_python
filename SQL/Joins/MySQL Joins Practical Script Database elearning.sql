@@ -106,8 +106,8 @@ INSERT INTO Employees_SI (employee_name_SI, designation_SI, manager_id_SI) VALUE
 -- 10. DISPLAY ALL TABLE RECORDS
 -- SELECT * FROM Students_SI;
 -- SELECT * FROM Courses_SI;
-SELECT * FROM Enrollments_SI;
--- SELECT * FROM Employees_SI;
+-- SELECT * FROM Enrollments_SI;
+SELECT * FROM Employees_SI;
 /*
 SELECT COUNT(*) AS Total_Students FROM Students_SI;
 SELECT MAX(age_SI) AS Oldest_Student, MIN(age_SI) AS Youngest_Students, ROUND(AVG(age_SI),2) AS Avg_Age FROM Students_SI;
@@ -119,12 +119,18 @@ GROUP BY gender_SI;
 SELECT COUNT(*) AS Total_Courses FROM Courses_SI; 
 SELECT MAX(course_fee_SI) AS Most_Expensive_Course, MIN(course_fee_SI) AS Cheapest_Course, ROUND(AVG(course_fee_SI),2) AS Avg_rate_of_Courses FROM Courses_SI;
 SELECT MAX(duration_months_SI) AS Longest_Duration, MIN(duration_months_SI) AS Shortest_Duration FROM Courses_SI;
-*/
+ORDER BY course_fee_SI DESC 
+limit 3;
 
 SELECT COUNT(*) AS Total_Enrollments FROM Enrollments_SI;
-SELECT student_id_SI AS Late_Comers FROM Enrollments_SI
-GROUP BY student_id_SI
--- SELECT COUNT(*) AS Total_Employees FROM Employees_SI;
+SELECT student_id_SI AS FCFS_Shortlisted FROM Enrollments_SI
+ORDER BY student_id_SI
+LIMIT 5;
+SELECT enrollment_date_SI AS Late_Enrol_Dates FROM Enrollments_SI
+ORDER BY enrollment_date_SI DESC
+LIMIT 3
+*/
+SELECT COUNT(*) AS manager_id_SI FROM Employees_SI;
 
 /*
 -- 12. INNER JOIN: STUDENTS WITH ENROLLMENT DETAILS SELECT
