@@ -68,11 +68,11 @@ INSERT INTO Students_SI (student_name_SI, gender_SI, city_SI, age_SI) VALUES
 
 -- 7. INSERT 5 COURSE RECORDS (IDs will be 1000 to 1004)
 INSERT INTO Courses_SI (course_name_SI, duration_months_SI, course_fee_SI) VALUES
-('Python Programming', 6, 8000.00),  
-('Data Analytics', 6, 12000.00),     
-('Web Development', 8, 15000.00),  
-('Graphic Designing', 4, 7000.00),    
-('Digital Marketing', 3, 6000.00);    
+('Java Programing', 4, 9000.00),  
+('Big Data Analyst', 8, 11000.00),     
+('Game Development', 8, 15000.00),  
+('Network Designing', 4, 7000.00),    
+('Hybrid Marketing', 3, 6000.00);    
 
 -- 8. INSERT 15 ENROLLMENT RECORDS (IDs will be 5000 to 5014, mapped to 100..112 & 1000..1004)
 INSERT INTO Enrollments_SI (student_id_SI, course_id_SI, enrollment_date_SI) VALUES
@@ -104,10 +104,13 @@ INSERT INTO Employees_SI (employee_name_SI, designation_SI, manager_id_SI) VALUE
 ('Nadeem Shaikh', 'Lab Assistant', 2);         
 */
 -- 10. DISPLAY ALL TABLE RECORDS
--- SELECT * FROM Students_SI;
--- SELECT * FROM Courses_SI;
--- SELECT * FROM Enrollments_SI;
-SELECT * FROM Employees_SI;
+SELECT * FROM Students_SI;
+SELECT * FROM Courses_SI;
+SELECT * FROM Enrollments_SI;
+-- SELECT * FROM Employees_SI;
+
+--                   AGGREGATIONS                --
+
 /*
 SELECT COUNT(*) AS Total_Students FROM Students_SI;
 SELECT MAX(age_SI) AS Oldest_Student, MIN(age_SI) AS Youngest_Students, ROUND(AVG(age_SI),2) AS Avg_Age FROM Students_SI;
@@ -129,24 +132,29 @@ LIMIT 5;
 SELECT enrollment_date_SI AS Late_Enrol_Dates FROM Enrollments_SI
 ORDER BY enrollment_date_SI DESC
 LIMIT 3
-*/
-SELECT COUNT(*) AS manager_id_SI FROM Employees_SI;
 
-/*
--- 12. INNER JOIN: STUDENTS WITH ENROLLMENT DETAILS SELECT
-SELECT s.student_id_SI, s.student_name_SI, e.course_id_SI
-FROM Students_SI s
-INNER JOIN Enrollments_SI e
+SELECT COUNT(*) AS Total_EMP FROM Employees_SI;
+SELECT COUNT(*) AS emp_without_id FROM Employees_SI
+WHERE manager_id_SI IS NULL;
+SELECT employee_name_SI, manager_id_SI AS highest_manager_ID
+FROM Employees_SI 
+WHERE manager_id_SI = (SELECT MAX(manager_id_SI) FROM Employees_SI);
+*/
+--                      JOINING                      --
+
+-- 12. INNER JOIN: STUDENTS WITH ENROLLMENT DETAILS SELECT (Single Level Joining)
+SELECT s.student_name_SI, s.city_SI, e.course_id_SI, e.enrollment_date_SI
+FROM Students_SI as s
+INNER JOIN Enrollments_SI as e
 ON s.student_id_SI=e.student_id_SI;
 
 -- 13. INNER JOIN: STUDENTS WITH COURSE NAMES
-select s.student_id_SI, c.course_name_SI, e.enrollment_date_SI
-FROM Students_SI s
-INNER JOIN Enrollments_SI e
+SELECT s.student_name_SI, s.city_SI, e.course_id_SI, c.course_name_SI, e.enrollment_date_SI
+FROM Students_SI as s
+INNER JOIN Enrollments_SI as e
 ON s.student_id_SI=e.student_id_SI
-INNER JOIN Courses_SI c
-ON e.course_id_SI=c.course_id_SI;
-*/
+INNER JOIN Courses_SI as c
+ON e.course_id_SI=c.course_id_SI
 
 
 
