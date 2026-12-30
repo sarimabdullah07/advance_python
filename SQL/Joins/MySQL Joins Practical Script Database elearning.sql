@@ -141,7 +141,7 @@ FROM Employees_SI
 WHERE manager_id_SI = (SELECT MAX(manager_id_SI) FROM Employees_SI);
 */
 --                      JOINING                      --
-
+/*
 -- 12. INNER JOIN: STUDENTS WITH ENROLLMENT DETAILS SELECT (Single Level Joining)
 SELECT s.student_name_SI, s.city_SI, e.course_id_SI, e.enrollment_date_SI
 FROM Students_SI as s
@@ -154,7 +154,23 @@ FROM Students_SI as s
 INNER JOIN Enrollments_SI as e
 ON s.student_id_SI=e.student_id_SI
 INNER JOIN Courses_SI as c
-ON e.course_id_SI=c.course_id_SI
+ON e.course_id_SI=c.course_id_SI;
+
+-- 14. LEFT JOIN: ALL STUDENTS WITH THEIR COURSES
+SELECT s.student_id_SI, s.student_name_SI, c.course_id_SI
+FROM Students_SI s 
+LEFT JOIN Enrollments_SI e
+ON s.student_id_SI = e.student_id_SI
+LEFT JOIN Courses_SI c    
+ON e.course_id_SI = c.course_id_SI;
+*/
+-- 15. LEFT JOIN: STUDENTS WITHOUT ENROLLMENT
+SELECT s.student_id, s.student_name
+FROM Students_SI as s 
+LEFT JOIN Enrollments as e    
+ON s.student_id = e.student_id 
+WHERE e.enrollment_id IS NULL;
+
 
 
 
