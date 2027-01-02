@@ -46,16 +46,16 @@ CP_Customer_data = '''
     ) AUTO_INCREMENT=20000;
 '''
 cursor.execute(CP_Customer_data)
+
 CP_Purchase_data = '''
     CREATE TABLE IF NOT EXISTS CP_Purchase_data
     (
         pur_id INT PRIMARY KEY AUTO_INCREMENT,
-        sup_id INT,
-        p_id INT,
-        pur_QTY DECIMAL(15,2) NOT NULL,
-        pur_date timestamp default current_timestamp,
-        FOREIGN KEY (sup_id) REFERENCES CP_Supplier_data(sup_id),
-        FOREIGN KEY (p_id) REFERENCES CP_Products_data(p_id)
+        sup_name VARCHAR(50),
+        p_name VARCHAR(50),
+        p_price DECIMAL(15,2),
+        pur_qty DECIMAL(15,2) NOT NULL,
+        pur_amount DECIMAL(15,2) GENERATED ALWAYS AS (p_price * pur_qty) STORED
     ) AUTO_INCREMENT=30000;
 '''
 cursor.execute(CP_Purchase_data)
@@ -73,6 +73,19 @@ CP_Sales_data = '''
     ) AUTO_INCREMENT=40000;
 '''
 cursor.execute(CP_Sales_data )
+
+CP_Stock_List = '''
+CREATE TABLE IF NOT EXISTS CP_Stock_List (
+    stk_id INT PRIMARY KEY AUTO_INCREMENT,
+    sup_id INT,
+    p_id INT,
+    Available_stock DECIMAL(15,2) DEFAULT 0,
+    FOREIGN KEY (sup_id) REFERENCES CP_Supplier_data(sup_id),
+    FOREIGN KEY (p_id) REFERENCES CP_Products_data(p_id)
+) AUTO_INCREMENT=100;
+'''
+cursor.execute(CP_Stock_List)
+
 # #_________________________________________________________________________________________________________#
 
 
@@ -103,14 +116,15 @@ cursor.execute(CP_Sales_data )
 # cursor.execute(qc, vc)
 # conn.commit()
 
-#___________CP_Purchase_data___________#
+#___________SELECT CP_Purchase_data___________#
 # qpur = '''
-# INSERT INTO CP_Purchase_data (sup_id,p_id,pur_QTY)
-# VALUES (%s, %s, %s)
+# INSERT INTO CP_Purchase_data (sup_name, p_name, p_price, pur_qty)
+# VALUES (%s, %s, %s, %s)
 # '''
-# vpur = (5002,10003,78.409)
+# vpur = ("Al-Haramain", "Rose Perfume", 879, 78.409)
 # cursor.execute(qpur, vpur)
 # conn.commit()
+
 
 #___________CP_Sales_data___________#
 # qs = '''
@@ -123,13 +137,17 @@ cursor.execute(CP_Sales_data )
 
 #_________________________________________________________________________________________________________#
 # List=["CP_Customer_data","CP_Supplier_data","CP_Products_data","CP_Purchase_data","CP_Sales_data"]
-# for i in List:
+# List=["CP_Purchase_data"]
+# sup_ids=[]
+# for i in CP_Purchase_data:
 #     print("\n")
 #     sq = f'''
 #     SELECT * FROM {i}
 #     '''
 #     cursor.execute(sq)
 #     for x in cursor.fetchall():
+#         sup_ids.append(x[0])
 #         print(x)
+#         print(sup_ids)
 
 # conn.close()

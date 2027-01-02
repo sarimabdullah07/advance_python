@@ -25,10 +25,7 @@ def sales_entry():
     Sales_Entry.open_sales_entry()
 
 def stock_summary():
-    Stocks.open_stock()
-
-def purchase_orders():
-    print("purchase order")
+    Stocks.Open_Stock_List()
 
 def sales_orders():
     print("sales orders")
